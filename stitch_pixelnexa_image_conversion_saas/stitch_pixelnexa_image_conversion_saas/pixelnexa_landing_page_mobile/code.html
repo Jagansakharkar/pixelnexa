@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "secondary-container": "#6f00be",
+                    "tertiary-fixed": "#ffdcc5",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-bright": "#3a3939",
+                    "primary-container": "#8083ff",
+                    "on-background": "#e5e2e1",
+                    "on-surface-variant": "#c7c4d7",
+                    "surface-container-low": "#1c1b1b",
+                    "secondary": "#ddb7ff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-primary-container": "#0d0096",
+                    "surface-dim": "#131313",
+                    "surface-container-lowest": "#0e0e0e",
+                    "outline-variant": "#464554",
+                    "on-secondary": "#490080",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-container": "#d6a9ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-secondary-fixed-variant": "#6900b3",
+                    "surface-variant": "#353534",
+                    "on-secondary-fixed": "#2c0051",
+                    "inverse-primary": "#494bd6",
+                    "inverse-on-surface": "#313030",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "error-container": "#93000a",
+                    "surface-container": "#201f1f",
+                    "background": "#131313",
+                    "primary": "#c0c1ff",
+                    "on-tertiary-fixed": "#301400",
+                    "on-tertiary-container": "#452000",
+                    "secondary-fixed": "#f0dbff",
+                    "on-primary": "#1000a9",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "on-tertiary": "#4f2500",
+                    "secondary-fixed-dim": "#ddb7ff",
+                    "surface": "#131313",
+                    "on-primary-fixed": "#07006c",
+                    "outline": "#908fa0",
+                    "tertiary": "#ffb783",
+                    "tertiary-container": "#d97721",
+                    "surface-tint": "#c0c1ff",
+                    "error": "#ffb4ab",
+                    "primary-fixed": "#e1e0ff",
+                    "inverse-surface": "#e5e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "max-width": "1280px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "label-md": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "display": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(144, 143, 160, 0.1);
+        }
+        .hero-blob {
+            background: radial-gradient(circle, rgba(128, 131, 255, 0.2) 0%, rgba(19, 19, 19, 0) 70%);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #8083ff 0%, #6f00be 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar (Shared Component Adaptive) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 h-16 flex items-center px-4 justify-between">
+<div class="flex items-center gap-2">
+<span class="font-display text-headline-md font-bold text-primary">PixelNexa</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<button class="hidden md:block bg-primary text-on-primary font-label-md px-6 py-2 rounded-lg">Get Started</button>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile py-16 flex flex-col items-center text-center overflow-hidden">
+<div class="absolute inset-0 hero-blob -z-10 blur-3xl opacity-50 scale-150"></div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary mb-6">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Next-Gen Asset Processing</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile mb-4 max-w-sm">
+                Unleash Precision with <span class="text-primary">High-Performance</span> Workflows
+            </h1>
+<p class="text-on-surface-variant font-body-md mb-8 max-w-xs mx-auto">
+                Engineered for developers and creative pros. Scale your visual assets with 10x speed and 0% loss.
+            </p>
+<div class="flex flex-col w-full gap-4 px-4">
+<button class="primary-gradient text-white py-4 rounded-xl font-label-md shadow-lg shadow-primary-container/20 active:scale-95 transition-transform">
+                    Start Processing Now
+                </button>
+<button class="bg-surface-container-high text-on-surface py-4 rounded-xl font-label-md border border-outline-variant/30 active:scale-95 transition-transform">
+                    View API Docs
+                </button>
+</div>
+<!-- Mockup Preview -->
+<div class="mt-12 w-full max-w-sm mx-auto relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+<div class="relative glass-card rounded-2xl overflow-hidden border border-outline-variant/30">
+<img alt="Dashboard Preview" class="w-full h-auto aspect-video object-cover" data-alt="A futuristic dashboard interface showing real-time 3D rendering progress bars and complex data visualizations. The interface is dark with vibrant neon indigo and cyan accents, featuring ultra-thin glassmorphism layers and smooth shadows. High-fidelity developer-centric aesthetic with sharp edges and clean typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGnySE8LRe-50etQZllZp5wV2D22RenmEs31ZwAq_psIIFHlfZ3KT_XTv-8gCicRglZqDHheim_O4UsqH9FQV75p2XNYf8zX82b8Qsj5LpomyO_kbBKT7NcCscArHqnyeIIvq5nJVG803LeR4k5tk92oTSI8aGnX5Mp995Ful_YpX_t7JKsEMjz00K0RQoVnYw4Y99d9ACiKLvUGTR0thU0clLxJGfcdVvmyhhCFZg01Nrnj-wYn2780FAV5iKLYN7Q88lKSkjOe0"/>
+</div>
+</div>
+</section>
+<!-- Trusted By -->
+<section class="py-12 border-y border-outline-variant/10 bg-surface-container-lowest/50">
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant/60 uppercase tracking-widest mb-8">Trusted by Global Studios</p>
+<div class="flex overflow-hidden group">
+<div class="flex space-x-12 animate-marquee whitespace-nowrap px-4 opacity-40 grayscale contrast-125">
+<span class="font-display font-bold text-headline-md">NVIDIA</span>
+<span class="font-display font-bold text-headline-md">UNITY</span>
+<span class="font-display font-bold text-headline-md">Figma</span>
+<span class="font-display font-bold text-headline-md">Vercel</span>
+<span class="font-display font-bold text-headline-md">LINEAR</span>
+</div>
+<div aria-hidden="true" class="flex space-x-12 animate-marquee whitespace-nowrap px-4 opacity-40 grayscale contrast-125">
+<span class="font-display font-bold text-headline-md">NVIDIA</span>
+<span class="font-display font-bold text-headline-md">UNITY</span>
+<span class="font-display font-bold text-headline-md">Figma</span>
+<span class="font-display font-bold text-headline-md">Vercel</span>
+<span class="font-display font-bold text-headline-md">LINEAR</span>
+</div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="px-margin-mobile py-20" id="features">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Powerful Core Engine</h2>
+<p class="text-on-surface-variant font-body-md">Precision-tuned for the most demanding visual tasks.</p>
+</div>
+<div class="flex flex-col gap-gutter">
+<!-- Feature 1 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center text-center">
+<div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-[32px]">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Ultra-Fast Batching</h3>
+<p class="text-on-surface-variant font-body-md text-sm">Process thousands of 4K textures in seconds using our proprietary distributed compute architecture.</p>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center text-center border-primary/20">
+<div class="w-14 h-14 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined text-[32px]">architecture</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Precision Geometry</h3>
+<p class="text-on-surface-variant font-body-md text-sm">AI-driven upscaling that maintains hard edges and technical detail for CAD and architectural models.</p>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center text-center">
+<div class="w-14 h-14 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-[32px]">api</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3">Dev-First API</h3>
+<p class="text-on-surface-variant font-body-md text-sm">Full GraphQL support with webhooks, CI/CD integrations, and type-safe SDKs for all major languages.</p>
+</div>
+</div>
+</section>
+<!-- Three Steps to Perfection -->
+<section class="bg-surface-container-lowest py-20 px-margin-mobile">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-12 text-center">Three Steps to Perfection</h2>
+<div class="space-y-16 relative">
+<div class="absolute left-6 top-0 bottom-0 w-px bg-outline-variant/20 -z-10"></div>
+<div class="flex gap-6 items-start">
+<div class="w-12 h-12 shrink-0 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold shadow-lg">1</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-2">Connect Your Source</h4>
+<p class="text-on-surface-variant font-body-md text-sm">Link your S3 bucket, Google Cloud storage, or local server using our secure encrypted tunnels.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-12 h-12 shrink-0 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary font-bold">2</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-2">Define Your Pipeline</h4>
+<p class="text-on-surface-variant font-body-md text-sm">Choose from 100+ presets or build a custom workflow using our node-based visual editor.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="w-12 h-12 shrink-0 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary font-bold">3</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-2">Auto-Deploy Assets</h4>
+<p class="text-on-surface-variant font-body-md text-sm">PixelNexa handles the optimization and pushes directly to your CDN or app environment.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Universal Support -->
+<section class="py-16 px-margin-mobile text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant/60 uppercase tracking-widest mb-8">Native Support For All Standards</p>
+<div class="flex flex-wrap justify-center gap-3">
+<span class="px-4 py-2 glass-card rounded-lg font-label-md text-primary">WebP</span>
+<span class="px-4 py-2 glass-card rounded-lg font-label-md text-secondary">AVIF</span>
+<span class="px-4 py-2 glass-card rounded-lg font-label-md text-on-surface">HEIC</span>
+<span class="px-4 py-2 glass-card rounded-lg font-label-md text-primary">SVG</span>
+<span class="px-4 py-2 glass-card rounded-lg font-label-md text-secondary">GLTF</span>
+<span class="px-4 py-2 glass-card rounded-lg font-label-md text-on-surface">EXR</span>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="px-margin-mobile py-20" id="pricing">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-12 text-center">Engineered for Scale</h2>
+<div class="flex flex-col gap-gutter">
+<!-- Free Tier -->
+<div class="glass-card p-8 rounded-2xl border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sandbox</span>
+<h3 class="font-headline-md text-headline-md my-4">$0 <span class="text-on-surface-variant font-body-md">/mo</span></h3>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            500 assets / mo
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Standard API speed
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-xl border border-outline text-on-surface font-label-md">Get Started</button>
+</div>
+<!-- Popular Tier -->
+<div class="glass-card p-8 rounded-2xl border-primary relative">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Most Popular</div>
+<span class="font-label-sm text-label-sm text-primary">Professional</span>
+<h3 class="font-headline-md text-headline-md my-4">$49 <span class="text-on-surface-variant font-body-md">/mo</span></h3>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            10,000 assets / mo
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Priority Compute Queues
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Custom Workflows
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-xl primary-gradient text-white font-label-md shadow-lg shadow-primary/20">Upgrade Now</button>
+</div>
+<!-- Enterprise -->
+<div class="glass-card p-8 rounded-2xl border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Enterprise</span>
+<h3 class="font-headline-md text-headline-md my-4">Custom</h3>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            Unlimited Processing
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                            On-Prem Deployment
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-xl border border-outline text-on-surface font-label-md">Contact Sales</button>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion -->
+<section class="px-margin-mobile py-20 bg-surface-container">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-8">FAQ</h2>
+<div class="space-y-4">
+<div class="border-b border-outline-variant/20 pb-4">
+<button class="flex justify-between items-center w-full py-4 text-left">
+<span class="font-label-md text-label-md">How secure is my data?</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+<div class="hidden text-on-surface-variant text-sm pt-2">
+                        All processing occurs in RAM-only environments with 256-bit encryption. Assets are purged immediately after delivery.
+                    </div>
+</div>
+<div class="border-b border-outline-variant/20 pb-4">
+<button class="flex justify-between items-center w-full py-4 text-left">
+<span class="font-label-md text-label-md">What's the API uptime?</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<div class="border-b border-outline-variant/20 pb-4">
+<button class="flex justify-between items-center w-full py-4 text-left">
+<span class="font-label-md text-label-md">Can I use custom AI models?</span>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="px-margin-mobile py-16">
+<div class="primary-gradient rounded-3xl p-10 text-center text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Ready to Optimize?</h2>
+<p class="opacity-90 font-body-md mb-8 max-w-xs mx-auto">Join 5,000+ developers building faster apps with PixelNexa.</p>
+<button class="bg-white text-primary px-8 py-4 rounded-xl font-label-md shadow-xl active:scale-95 transition-transform">Get Started for Free</button>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component Multi-column) -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10 py-12 px-margin-mobile">
+<div class="flex flex-col gap-10">
+<div>
+<span class="font-display text-headline-md font-bold text-on-surface">PixelNexa</span>
+<p class="mt-4 text-on-surface-variant text-sm max-w-[240px]">Engineered for precision. The next generation of asset management and processing.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-on-surface">Product</h4>
+<a class="text-on-surface-variant text-sm hover:text-primary transition-colors" href="#">Features</a>
+<a class="text-on-surface-variant text-sm hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-on-surface-variant text-sm hover:text-primary transition-colors" href="#">API</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-on-surface">Company</h4>
+<a class="text-on-surface-variant text-sm hover:text-primary transition-colors" href="#">About</a>
+<a class="text-on-surface-variant text-sm hover:text-primary transition-colors" href="#">Contact</a>
+<a class="text-on-surface-variant text-sm hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+</div>
+<div class="pt-10 border-t border-outline-variant/10">
+<p class="text-on-surface-variant font-body-md text-[12px] opacity-60">© 2024 PixelNexa. Engineered for precision.</p>
+</div>
+</div>
+</footer>
+</body></html>

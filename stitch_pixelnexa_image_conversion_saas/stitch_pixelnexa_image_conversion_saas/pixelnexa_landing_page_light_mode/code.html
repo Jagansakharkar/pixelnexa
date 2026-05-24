@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#191c1d",
+                    "inverse-primary": "#c0c1ff",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#39485a",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c7c4d7",
+                    "surface": "#f8f9fa",
+                    "secondary-container": "#d2e1f7",
+                    "primary-container": "#6063ee",
+                    "on-primary-fixed": "#07006c",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#00885d",
+                    "on-secondary-fixed": "#0d1c2d",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-bright": "#f8f9fa",
+                    "secondary": "#516072",
+                    "on-tertiary-container": "#000703",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container": "#edeeef",
+                    "primary": "#4648d4",
+                    "on-secondary-container": "#556477",
+                    "secondary-fixed-dim": "#b9c8de",
+                    "outline": "#767586",
+                    "secondary-fixed": "#d4e4fa",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "primary-fixed": "#e1e0ff",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "tertiary": "#006c49",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-surface": "#191c1d",
+                    "surface-tint": "#494bd6",
+                    "on-surface-variant": "#464554",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#002113",
+                    "primary-fixed-dim": "#c0c1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "margin-desktop": "48px",
+                    "xs": "4px",
+                    "xl": "40px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "body-md": ["Geist"],
+                    "body-lg": ["Geist"],
+                    "label-md": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-md": ["Geist"],
+                    "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_8px_32px_0_rgba(99,102,241,0.05)]">
+<div class="flex items-center justify-between px-margin-desktop h-20 max-w-7xl mx-auto">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">PixelShift</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-primary font-semibold border-b-2 border-primary pb-1" href="#">Features</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-all" href="#">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-all" href="#">API</a>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md active:scale-95 transition-transform duration-200">
+                Get Started
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-xl pb-24 md:pt-32 md:pb-40">
+<!-- Gradient Blobs -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30">
+<div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary-container blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[10%] right-[-5%] w-[400px] h-[400px] bg-tertiary-fixed-dim blur-[120px] rounded-full"></div>
+</div>
+<div class="max-w-7xl mx-auto px-margin-desktop text-center">
+<div class="inline-flex items-center gap-xs px-md py-xs bg-primary/10 text-primary rounded-full mb-lg">
+<span class="font-label-sm text-label-sm">NEW</span>
+<span class="font-label-sm text-label-sm">v2.0 is now live</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl mb-lg max-w-3xl mx-auto">
+                Next-Generation Visual Intelligence for <span class="text-primary">Modern Teams</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl mx-auto">
+                Accelerate your creative workflow with our high-performance design engine. Precision, speed, and intelligence built into every pixel.
+            </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-md">
+<button class="w-full sm:w-auto bg-primary text-on-primary px-xl py-md rounded-xl font-label-md text-label-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-colors">
+                    Start Your Project
+                </button>
+<button class="w-full sm:w-auto bg-surface-container-lowest border border-outline-variant text-on-surface px-xl py-md rounded-xl font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+                    View Showcase
+                </button>
+</div>
+</div>
+</section>
+<!-- Trusted By -->
+<section class="py-xl bg-surface-container-lowest/50 border-y border-outline-variant/20">
+<div class="max-w-7xl mx-auto px-margin-desktop">
+<p class="text-center font-label-sm text-label-sm text-outline mb-lg uppercase tracking-widest">Trusted by leading innovators</p>
+<div class="flex flex-wrap justify-center items-center gap-xl grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+<img alt="Stripe Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6-L6x097H0iobIvO1AbF2hKGjVknG41twdPjTn65z9-I1nECnhhD8R2SQnfXuVzIxwvoLxiBG0hwd5-Ik5xcsy2-gZWv87f8ny00C5ZnPiNZXOY0u9v5b1-cQi_lyBHsOR0hguJRWEhFryYnWE4GhuoZWbp9SnJha8AwuoKNCz9CV6pMES1g_tgqT11ktIrW-Ic9CrOCXM1CoaUDOdJuyq749ccJsPHbQcEn6XvgIIrg9qX0XlB8-hYO6Z54_IE6yvCTuCHFzILc"/>
+<img alt="Google Cloud Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSBn1ttawsKBxAU9gche2H19iOFwVoUweBi374KJleOP_7eFW54-BWtifO6aOnPKEhGaMJ1vS1wjnS3CkosaOdXTtw9a6YkfttX543e2Y9wKIvSSV2bKAYPI_vqK8IRTgSo0rzu6K919TEU_30fIkq69QSLzmWTqNXzdokvQ_Apx5vpdKph8dQs3UCeAnnGsAVSxKJHC7sphlUg5ekeA93-rBaibJo33qFy1hp3kDJAVpSGBRoI3mcIL3HI6EIft9_jyjihIzQD1k"/>
+<img alt="AWS Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU-Tt0CItn6VnW8G97NtE0ozuqQLauY4SVUGXvfrLv9o70Gr1pTnOOckGQxjfJI_J6ujEXGAErEkQRSwcRvHh9r2TUFa_NfMfnYxgua2d26mxLHTmyVv4iiqpV3l1LvbpAWUWhjxKnVgCgjLnMO7nU8_VEZbDupMH7NhGC3xuRBrQzbcqWKJqcQbiC-y2qZIuV_a1D7RSB7uWdcJXV2QzDBVkd6j0VUjjdgcsGHB0Fpd-3wbeo-yGVgx1q_89dCbqjIbVU4ZR_V5A"/>
+<img alt="Slack Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAN9B46V3hO5XQIoE1stIA6gkbLred6-9onXoLai7ej3zkqPzVgAkraMRt2bAuyesyOUGx6pQrGka71iYN7u7bsYT5HKcRKG_lcHNepRutLa8JmCSNc0G4ghQXEt3HQlQTaakoBZVE6HOAR2FAKXvP-6VnxUYp839p5LVVRxwRGRhVEQTg8dJoYZ0faF576iApXi7HOxP4mDOYJdWS3jmdOC_Rf4DVVtkYF_ETj0C3NCnGqgIItRH2E2EQuGMDXoqwmRwqPPt5xgU"/>
+</div>
+</div>
+</section>
+<!-- Engineered for Performance (Bento Grid) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-margin-desktop">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-md">Engineered for Performance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Every component is optimized for sub-second response times and seamless collaboration.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 bg-surface-container-lowest p-xl rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden relative group">
+<div class="relative z-10">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Ultra-Low Latency Rendering</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Our proprietary engine processes complex visual data in real-time, ensuring zero lag even with 4K assets.</p>
+</div>
+<div class="absolute bottom-0 right-0 w-1/2 h-full opacity-10 group-hover:opacity-20 transition-opacity">
+<img class="object-cover w-full h-full" data-alt="A macro close-up of a high-tech processor chip with glowing blue data streams running through translucent glass circuits. The lighting is bright and clean, emphasizing a futuristic light-mode laboratory aesthetic. The visual style is crisp and high-performance, reflecting organized intelligence and advanced engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6mbrgIZVf9WrcSl8B9-Xq6aVpUkIeoFqoJdp28LKrdySlDeZr8DNnrQT3tMH5p0bg_BHMk1cDfsvgYb9ZQQuiSKYL-QrHEpBLIXISQ57nQJS1TCT7zm9SsWhmdEAVYvtFT_W-U7QlWRTKPInUarXoZVLToP7uqU1mq40Y-D3quX4_GRKAY_HYvcYoA3eAc-T6Bw4iXVhB5UFMDHA_uzfhqR-3RloqGE-rF5d1mE2_LunG5nZhbpijyHvyCAcIL0uOZY8k4oS4a6Y"/>
+</div>
+</div>
+<!-- Small Feature Card -->
+<div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="w-12 h-12 bg-tertiary/10 text-tertiary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Enterprise Security</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">End-to-end encryption and multi-factor authentication protect your most sensitive design assets.</p>
+</div>
+<!-- Three Bottom Cards -->
+<div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Universal API</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Connect PixelShift to your existing stack with our robust and well-documented REST API.</p>
+</div>
+<div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined">group</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Collab Live</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Work simultaneously with hundreds of team members in a single, unified environment.</p>
+</div>
+<div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant/30 shadow-sm">
+<div class="w-12 h-12 bg-tertiary/10 text-tertiary rounded-lg flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-md">Deep Insights</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Analyze project performance and team velocity with built-in predictive analytics.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Three Steps (iMac Mockup) -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-xl">From Concept to Production in 3 Simple Steps</h2>
+<div class="space-y-lg">
+<div class="flex gap-lg">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Ingest Assets</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Drag and drop raw data or design files. Our AI automatically classifies and optimizes them.</p>
+</div>
+</div>
+<div class="flex gap-lg">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold">2</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Pixel Refinement</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Apply intelligent filters and structural adjustments using our real-time feedback loop.</p>
+</div>
+</div>
+<div class="flex gap-lg">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold">3</div>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Global Deploy</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Publish instantly to our edge network or export to any format with a single click.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="glass-panel p-md rounded-2xl shadow-2xl relative z-10 border-outline-variant/10">
+<img class="rounded-xl w-full" data-alt="An elegant silver iMac computer displaying a complex, modern design dashboard with indigo charts and vibrant geometric data visualizations. The desktop is a minimalist white wooden surface in a sun-drenched, airy office studio. Soft shadows and clear glass textures create a professional, breathable, and highly technical workspace atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1Sq7wmhCndknhBPHGvtu19T_iJSiFjPjSbDs-PBsT-nkvVzFstXrbaW489OIXeEw3xyQ95w9vCZ8zYEkBdNYsgrHgga_UjCjj0zxSyTBRs0DBPWpIzHB2jYfTqXM7L_rkeEMt1uDD8iX7G8PPLGl54hHMN35WWuNu8BURV41MuNjHewbEz7R_0Hz78U1IftdLLoJYPaUrLL1oTm0MH0n2GZsIzD7WXLNoq5lbDH3zcSLMl2fUX-utM9gAJ-YlOaTViEGLulWcmvk"/>
+</div>
+<!-- Decorative element behind iMac -->
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-8 -left-8 w-48 h-48 bg-tertiary/5 rounded-full blur-2xl"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Scalable Plans (Pricing) -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-margin-desktop text-center">
+<h2 class="font-headline-lg text-headline-lg mb-md">Scalable Plans</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-16 max-w-2xl mx-auto">Flexible pricing designed to grow with your ambition, from solo creators to global enterprises.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Plan 1 -->
+<div class="bg-surface-container-lowest p-xl rounded-2xl border border-outline-variant/30 flex flex-col items-center hover:shadow-lg transition-shadow">
+<span class="font-label-sm text-label-sm text-outline mb-base uppercase tracking-widest">Individual</span>
+<h3 class="font-headline-md text-headline-md mb-lg">Starter</h3>
+<div class="mb-lg">
+<span class="text-4xl font-bold">$0</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-md mb-xl text-left w-full">
+<li class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">5 Projects</span>
+</li>
+<li class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">1GB Storage</span>
+</li>
+<li class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">Basic API Access</span>
+</li>
+</ul>
+<button class="w-full py-md border border-outline-variant rounded-xl font-label-md text-label-md hover:bg-surface-container-low transition-colors">Choose Starter</button>
+</div>
+<!-- Plan 2 (Featured) -->
+<div class="bg-surface-container-lowest p-xl rounded-2xl border-2 border-primary flex flex-col items-center shadow-xl relative scale-105 z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-lg py-1 rounded-full text-xs font-bold uppercase tracking-wider">Most Popular</div>
+<span class="font-label-sm text-label-sm text-primary mb-base uppercase tracking-widest">Teams</span>
+<h3 class="font-headline-md text-headline-md mb-lg">Professional</h3>
+<div class="mb-lg">
+<span class="text-4xl font-bold">$49</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-md mb-xl text-left w-full">
+<li class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">Unlimited Projects</span>
+</li>
+<li class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">50GB Storage</span>
+</li>
+<li class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">Priority Performance</span>
+</li>
+<li class="flex items-center gap-xs text-on-surface">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">Advanced Collaboration</span>
+</li>
+</ul>
+<button class="w-full py-md bg-primary text-on-primary rounded-xl font-label-md text-label-md hover:bg-primary-container transition-colors shadow-lg shadow-primary/20">Get Started</button>
+</div>
+<!-- Plan 3 -->
+<div class="bg-surface-container-lowest p-xl rounded-2xl border border-outline-variant/30 flex flex-col items-center hover:shadow-lg transition-shadow">
+<span class="font-label-sm text-label-sm text-outline mb-base uppercase tracking-widest">Organization</span>
+<h3 class="font-headline-md text-headline-md mb-lg">Enterprise</h3>
+<div class="mb-lg">
+<span class="text-4xl font-bold">$199</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-md mb-xl text-left w-full">
+<li class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">Custom Solutions</span>
+</li>
+<li class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">Unlimited Storage</span>
+</li>
+<li class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary scale-75">check</span>
+<span class="font-body-md text-body-md">SSO &amp; Enterprise Security</span>
+</li>
+</ul>
+<button class="w-full py-md border border-outline-variant rounded-xl font-label-md text-label-md hover:bg-surface-container-low transition-colors">Contact Sales</button>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-3xl mx-auto px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg mb-16 text-center">Frequently Asked Questions</h2>
+<div class="space-y-lg">
+<div class="p-lg bg-surface-container rounded-xl border border-outline-variant/20">
+<h4 class="font-label-md text-label-md mb-base flex justify-between items-center cursor-pointer">
+                        How does PixelShift integrate with Figma?
+                        <span class="material-symbols-outlined">expand_more</span>
+</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">We offer a native plugin that allows for two-way synchronization between your Figma files and the PixelShift rendering engine.</p>
+</div>
+<div class="p-lg bg-surface-container rounded-xl border border-outline-variant/20">
+<h4 class="font-label-md text-label-md mb-base flex justify-between items-center cursor-pointer">
+                        Is my data secure in the cloud?
+                        <span class="material-symbols-outlined">expand_more</span>
+</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Absolutely. We use SOC-2 Type II compliant data centers and all data is encrypted at rest and in transit.</p>
+</div>
+<div class="p-lg bg-surface-container rounded-xl border border-outline-variant/20">
+<h4 class="font-label-md text-label-md mb-base flex justify-between items-center cursor-pointer">
+                        Can I cancel my subscription anytime?
+                        <span class="material-symbols-outlined">expand_more</span>
+</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Yes, you can upgrade, downgrade, or cancel your plan at any time through your dashboard with no hidden fees.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="py-24 px-margin-desktop">
+<div class="max-w-7xl mx-auto bg-primary rounded-3xl p-xl md:p-32 text-center text-on-primary relative overflow-hidden shadow-2xl">
+<!-- Decorative Blobs -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-tertiary-fixed/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl"></div>
+<div class="relative z-10">
+<h2 class="font-headline-xl text-headline-xl mb-lg">Ready to build the future?</h2>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-xl max-w-xl mx-auto">Join 10,000+ designers and developers building lightning-fast experiences with PixelShift.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-md">
+<button class="bg-on-primary text-primary px-xl py-md rounded-xl font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Get Started for Free</button>
+<button class="bg-transparent border border-on-primary text-on-primary px-xl py-md rounded-xl font-label-md text-label-md hover:bg-white/10 transition-all">Book a Demo</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="max-w-7xl mx-auto px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-lg">
+<div class="col-span-2 md:col-span-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface block mb-md">PixelShift</span>
+<p class="font-body-md text-body-md text-on-surface-variant">High-performance visual intelligence engine for the modern web.</p>
+</div>
+<div>
+<h5 class="font-label-md text-label-md mb-lg">Product</h5>
+<ul class="space-y-md">
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Features</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Pricing</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">API</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md mb-lg">Company</h5>
+<ul class="space-y-md">
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">About</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md mb-lg">Legal</h5>
+<ul class="space-y-md">
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Terms</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-margin-desktop mt-xl pt-lg border-t border-outline-variant/10 text-center text-outline font-label-sm text-label-sm">
+            © 2024 PixelShift Inc. All rights reserved.
+        </div>
+</footer>
+</body></html>

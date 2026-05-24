@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PixelNexa | Precision Image Conversion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#e5e2e1",
+                      "surface-bright": "#3a3939",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "secondary": "#ddb7ff",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "on-secondary-fixed": "#2c0051",
+                      "tertiary-fixed": "#ffdcc5",
+                      "secondary-container": "#6f00be",
+                      "on-surface-variant": "#c7c4d7",
+                      "surface-container-low": "#1c1b1b",
+                      "on-tertiary-fixed-variant": "#703700",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-tint": "#c0c1ff",
+                      "on-secondary": "#490080",
+                      "surface-container": "#201f1f",
+                      "on-tertiary-container": "#452000",
+                      "surface-container-lowest": "#0e0e0e",
+                      "tertiary-container": "#d97721",
+                      "tertiary": "#ffb783",
+                      "on-background": "#e5e2e1",
+                      "on-tertiary-fixed": "#301400",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "tertiary-fixed-dim": "#ffb783",
+                      "on-tertiary": "#4f2500",
+                      "on-primary-container": "#0d0096",
+                      "inverse-on-surface": "#313030",
+                      "primary-container": "#8083ff",
+                      "primary": "#c0c1ff",
+                      "outline-variant": "#464554",
+                      "surface": "#131313",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-highest": "#353534",
+                      "background": "#131313",
+                      "surface-dim": "#131313",
+                      "on-error": "#690005",
+                      "on-primary": "#1000a9",
+                      "surface-container-high": "#2a2a2a",
+                      "on-secondary-container": "#d6a9ff",
+                      "secondary-fixed": "#f0dbff",
+                      "surface-variant": "#353534",
+                      "outline": "#908fa0",
+                      "error": "#ffb4ab",
+                      "on-primary-fixed": "#07006c",
+                      "inverse-primary": "#494bd6",
+                      "error-container": "#93000a",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "primary-fixed": "#e1e0ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "max-width": "1280px",
+                      "margin-desktop": "40px",
+                      "unit": "4px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-md": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Geist"],
+                      "display": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "label-sm": ["Geist"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "display": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(19, 19, 19, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(144, 143, 160, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: #c0c1ff;
+            transform: translateY(-4px);
+        }
+        .hero-blob {
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #c0c1ff 0%, #ddb7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #6f00be 0%, #2f2ebe 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Section 1: Modern Navbar (Shared) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-md">
+<div class="flex justify-between items-center px-margin-desktop max-w-max-width mx-auto h-16">
+<div class="font-display text-headline-md font-bold text-primary">PixelNexa</div>
+<div class="hidden md:flex items-center space-x-gutter">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-label-md text-label-md" href="#">API</a>
+<button class="primary-gradient-btn px-6 py-2 rounded-lg font-label-md text-white hover:opacity-90 active:scale-95 transition-all">Get Started</button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Section 2: Hero Section -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop overflow-hidden">
+<!-- Background Blobs -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-container hero-blob rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-secondary-container hero-blob rounded-full"></div>
+<div class="max-w-4xl z-10">
+<h1 class="font-display text-headline-lg-mobile md:text-display mb-6 leading-tight">
+                    Convert <span class="gradient-text">Images Instantly</span> with Precision.
+                </h1>
+<p class="font-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">
+                    Experience the next generation of image optimization. High-fidelity conversion in milliseconds using our proprietary neural engine.
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-16">
+<button class="primary-gradient-btn w-full md:w-auto px-8 py-4 rounded-xl font-headline-md text-white shadow-lg hover:shadow-primary/20 transition-all">
+                        Get Started Free
+                    </button>
+<button class="w-full md:w-auto px-8 py-4 rounded-xl font-headline-md bg-surface-container-high border border-outline-variant hover:border-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_circle</span> View Demo
+                    </button>
+</div>
+<!-- Mockup Preview -->
+<div class="relative glass-card rounded-2xl p-4 md:p-6 w-full max-w-5xl mx-auto shadow-2xl">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+<img alt="Product Interface" class="rounded-lg w-full aspect-video object-cover" data-alt="A sophisticated UI mockup of a digital image converter platform shown on a sleek modern monitor. The interface features dark mode aesthetics with glowing indigo highlights, progress bars, and high-resolution image previews. The setting is a minimalist, tech-focused workspace with soft ambient violet lighting, emphasizing speed and professional engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpzox28hMSOkcolsOQIMhZAOv69jg7x7EWR635H0QmMsZLR5Y83yD2JfOquZm-hEkIRfvdjQKvLg8UgnrdYThgyjiyFi50skF92zYccItjsTkPSlkFLft8hcy1II7_zNEmNBWLD4cSCVSIVeKHdBGBkA3tEFmGkR0tr8p1ZflpCnoUzm6op5tJ7vFdYJKriwaMTVuaDDU2f4RmNMOW1FH4_HxdXyP69RFbceBf1Aq-gS0_ju-tVHm4OfHTheU8XPBHzaImEyz-msQ"/>
+</div>
+</div>
+</section>
+<!-- Section 3: Trusted By -->
+<section class="py-12 border-y border-outline-variant/10 bg-surface-container-lowest">
+<div class="max-w-max-width mx-auto px-margin-desktop">
+<p class="text-center font-label-sm text-on-surface-variant uppercase tracking-widest mb-8">Trusted by global engineering teams</p>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all">
+<span class="font-display font-bold text-headline-md">QUANTUM</span>
+<span class="font-display font-bold text-headline-md">NEXUS.IO</span>
+<span class="font-display font-bold text-headline-md">VORTEX</span>
+<span class="font-display font-bold text-headline-md">AETHER</span>
+<span class="font-display font-bold text-headline-md">LUMINA</span>
+</div>
+</div>
+</section>
+<!-- Section 4: Features Grid -->
+<section class="py-24 max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg mb-4">Engineered for Performance</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Everything you need to handle professional workloads at scale.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-card p-8 rounded-2xl">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<h3 class="font-headline-md mb-3">Ultra Fast</h3>
+<p class="text-on-surface-variant text-body-md">Parallel processing handles thousands of images in seconds without breaking a sweat.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-8 rounded-2xl">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h3 class="font-headline-md mb-3">Cloud Secure</h3>
+<p class="text-on-surface-variant text-body-md">End-to-end encryption ensures your private assets never leak during the transition.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-8 rounded-2xl">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary mb-6">
+<span class="material-symbols-outlined">high_quality</span>
+</div>
+<h3 class="font-headline-md mb-3">Lossless Quality</h3>
+<p class="text-on-surface-variant text-body-md">Maintain pixel-perfect clarity while reducing file size by up to 90% automatically.</p>
+</div>
+<!-- Card 4 -->
+<div class="glass-card p-8 rounded-2xl">
+<div class="w-12 h-12 rounded-lg bg-on-surface/10 flex items-center justify-center text-on-surface mb-6">
+<span class="material-symbols-outlined">grid_view</span>
+</div>
+<h3 class="font-headline-md mb-3">Mass Format</h3>
+<p class="text-on-surface-variant text-body-md">Support for over 50+ formats including modern web-first standards like AVIF.</p>
+</div>
+</div>
+</section>
+<!-- Section 5: How It Works -->
+<section class="py-24 bg-surface-container">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="lg:w-1/2">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg mb-8">Three Steps to Perfection</h2>
+<div class="space-y-12">
+<div class="flex gap-6">
+<div class="flex-none w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+<div>
+<h4 class="font-headline-md mb-2">Upload Assets</h4>
+<p class="text-on-surface-variant">Drag and drop folders or individual files. Supports batch uploads up to 5GB.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-none w-10 h-10 rounded-full bg-primary/20 text-primary border border-primary flex items-center justify-center font-bold">2</div>
+<div>
+<h4 class="font-headline-md mb-2">Configure Settings</h4>
+<p class="text-on-surface-variant">Adjust quality, dimensions, and target formats using our intuitive dashboard.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-none w-10 h-10 rounded-full bg-primary/20 text-primary border border-primary flex items-center justify-center font-bold">3</div>
+<div>
+<h4 class="font-headline-md mb-2">Instant Export</h4>
+<p class="text-on-surface-variant">Download your optimized assets as a ZIP or deploy directly to your CDN.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 w-full">
+<div class="glass-card p-1 rounded-2xl overflow-hidden">
+<img alt="How it works" class="rounded-xl w-full" data-alt="A futuristic dashboard interface showing a complex data visualization and upload progress tracker for image processing. The style is ultra-modern glassmorphism with semi-transparent panels, neon violet accents, and sharp typography. The scene captures a professional developer's workspace with a high-end monitor displaying technical metrics in a dark-themed environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy9xR7f6OpyFoioDQkUxvO5jBv0h03pR-UTYtsPCvU2QYTBZGBrE_j-398VuXrv1NUMo9mULktzp-JtaCbytewPKk4DidWrErVfpY3qtz58E-z-wul0Y-_it-RuMZK5FpJ7k_txoqMevIlgfndDz2p-SC38ADlhZm_5cQ98dF5oyJzpxhvp5949redLO7srXsMTBrAfKzyImMjLdCaj1cyXNpMN_K6uuy0wDfFplDfSp0Z_WuzZETNO_5j-THGbqxjWYaozCNaC3M"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Supported Formats -->
+<section class="py-24">
+<div class="max-w-max-width mx-auto px-margin-desktop text-center">
+<h3 class="font-label-md text-on-surface-variant mb-12 uppercase tracking-[0.2em]">Universal Support</h3>
+<div class="flex flex-wrap justify-center gap-6">
+<div class="px-8 py-3 rounded-full bg-surface-container border border-outline-variant font-label-md hover:border-primary transition-all cursor-default">PNG</div>
+<div class="px-8 py-3 rounded-full bg-surface-container border border-outline-variant font-label-md hover:border-primary transition-all cursor-default text-primary">WEBP</div>
+<div class="px-8 py-3 rounded-full bg-surface-container border border-outline-variant font-label-md hover:border-primary transition-all cursor-default">AVIF</div>
+<div class="px-8 py-3 rounded-full bg-surface-container border border-outline-variant font-label-md hover:border-primary transition-all cursor-default">JPG</div>
+<div class="px-8 py-3 rounded-full bg-surface-container border border-outline-variant font-label-md hover:border-primary transition-all cursor-default">SVG</div>
+<div class="px-8 py-3 rounded-full bg-surface-container border border-outline-variant font-label-md hover:border-primary transition-all cursor-default">TIFF</div>
+<div class="px-8 py-3 rounded-full bg-surface-container border border-outline-variant font-label-md hover:border-primary transition-all cursor-default">HEIC</div>
+</div>
+</div>
+</section>
+<!-- Section 7: Pricing Preview -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg mb-4">Scalable Plans</h2>
+<p class="text-on-surface-variant">Simple pricing for individuals and organizations.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-gutter max-w-4xl mx-auto">
+<!-- Free Tier -->
+<div class="glass-card p-10 rounded-3xl flex flex-col">
+<div class="mb-8">
+<span class="text-on-surface-variant font-label-md uppercase">Individual</span>
+<h3 class="text-headline-lg font-display mt-2">$0 <span class="text-body-md font-normal opacity-60">/ forever</span></h3>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> 100 conversions per month</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> 10MB max file size</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Basic optimization tools</li>
+<li class="flex items-center gap-3 opacity-40"><span class="material-symbols-outlined">cancel</span> API Access</li>
+</ul>
+<button class="w-full py-4 rounded-xl border border-outline-variant hover:bg-surface-bright transition-all font-label-md">Get Started</button>
+</div>
+<!-- Pro Tier -->
+<div class="glass-card p-10 rounded-3xl flex flex-col relative overflow-hidden border-primary/50 shadow-2xl shadow-primary/10">
+<div class="absolute top-0 right-0 bg-primary text-on-primary px-6 py-1 rounded-bl-xl font-label-sm">POPULAR</div>
+<div class="mb-8">
+<span class="text-primary font-label-md uppercase">Developer</span>
+<h3 class="text-headline-lg font-display mt-2">$29 <span class="text-body-md font-normal opacity-60">/ month</span></h3>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Unlimited conversions</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> 2GB max file size</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Neural Engine access</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Full API capabilities</li>
+</ul>
+<button class="primary-gradient-btn w-full py-4 rounded-xl text-white font-label-md shadow-lg">Start Pro Trial</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 8: FAQ Section -->
+<section class="py-24 max-w-4xl mx-auto px-margin-mobile">
+<h2 class="font-display text-headline-lg-mobile md:text-headline-lg mb-12 text-center">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<div class="glass-card p-6 rounded-xl">
+<details class="group">
+<summary class="flex justify-between items-center cursor-pointer list-none font-headline-md">
+                            Is my data secure?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant leading-relaxed">
+                            Absolutely. We use end-to-end encryption for all transfers. Files are automatically purged from our servers 24 hours after conversion, or instantly upon your request.
+                        </p>
+</details>
+</div>
+<div class="glass-card p-6 rounded-xl">
+<details class="group">
+<summary class="flex justify-between items-center cursor-pointer list-none font-headline-md">
+                            What formats are supported?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant leading-relaxed">
+                            We support 50+ formats including PNG, JPG, WEBP, AVIF, SVG, TIFF, and HEIC. We are constantly updating our engine to support new emerging standards.
+                        </p>
+</details>
+</div>
+<div class="glass-card p-6 rounded-xl">
+<details class="group">
+<summary class="flex justify-between items-center cursor-pointer list-none font-headline-md">
+                            Do you offer an API?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant leading-relaxed">
+                            Yes, the Developer plan includes full REST API access with comprehensive documentation and SDKs for Node.js, Python, and Go.
+                        </p>
+</details>
+</div>
+</div>
+</section>
+<!-- Section 9: CTA Banner -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-max-width mx-auto primary-gradient-btn rounded-[2.5rem] p-12 md:p-24 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-white/5 backdrop-blur-sm pointer-events-none"></div>
+<div class="relative z-10">
+<h2 class="font-display text-headline-lg-mobile md:text-display text-white mb-8">Start Converting Now</h2>
+<p class="text-white/80 max-w-xl mx-auto mb-12 text-body-lg">Join over 10,000 developers and creators who trust PixelNexa for their image processing workflows.</p>
+<button class="bg-white text-primary px-10 py-5 rounded-2xl font-headline-md hover:bg-on-surface transition-all active:scale-95">
+                        Get Started for Free
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Section 10: Footer (Shared) -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10 w-full py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter px-margin-desktop max-w-max-width mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="font-display text-headline-md font-bold text-on-surface mb-6">PixelNexa</div>
+<p class="text-on-surface-variant font-body-md">Engineered for precision. Built for developers.</p>
+</div>
+<div>
+<h5 class="font-label-md text-primary mb-6">Product</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Features</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">API</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Integrations</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-primary mb-6">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">About</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Blog</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-primary mb-6">Legal</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Privacy</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Terms</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Cookies</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-max-width mx-auto px-margin-desktop mt-16 pt-8 border-t border-outline-variant/5 text-center text-on-surface-variant font-label-sm">
+            © 2024 PixelNexa. Engineered for precision.
+        </div>
+</footer>
+</body></html>
